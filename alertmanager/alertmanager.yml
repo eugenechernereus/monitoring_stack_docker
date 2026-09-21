@@ -1,0 +1,31 @@
+global:
+
+  resolve_timeout: 5m
+
+route:
+  receiver: telegram
+
+  group_by:
+    - alertname
+
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 3h
+
+receivers:
+
+- name: telegram
+
+  telegram_configs:
+  - bot_token: ${TG_TOKEN}
+
+    chat_id: ${TG_CHAT}
+
+    message: |
+      🚨 Alert
+
+      {{ .CommonLabels.alertname }}
+
+      Instance:
+      {{ .CommonLabels.instance }}
+

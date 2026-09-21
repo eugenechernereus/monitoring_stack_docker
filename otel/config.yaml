@@ -1,0 +1,24 @@
+receivers:
+
+  otlp:
+    protocols:
+      grpc:
+      http:
+
+processors:
+
+  batch:
+
+exporters:
+
+  otlphttp/tempo:
+    endpoint: http://tempo:4318
+
+service:
+
+  pipelines:
+
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlphttp/tempo]

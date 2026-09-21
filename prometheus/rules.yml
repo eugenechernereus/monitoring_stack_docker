@@ -1,0 +1,17 @@
+groups:
+
+- name: test
+
+  rules:
+
+  - alert: TestAlert
+
+    expr: vector(1)
+
+    for: 10s
+
+    labels:
+      severity: warning
+
+    annotations:
+      summary: Test alert
