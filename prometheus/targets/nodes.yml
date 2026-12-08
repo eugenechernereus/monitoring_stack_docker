@@ -1,0 +1,7 @@
+- targets:
+    - host.docker.internal:9100
+  labels:
+    instance: monitoring-server
+    environment: production
+    role: monitoring
+

@@ -1,0 +1,9 @@
+services:
+  grafana:
+    ports:
+      - "${GRAFANA_BIND_IP:-0.0.0.0}:${GRAFANA_PORT:-3000}:3000"
+
+  prometheus:
+    ports:
+      - "127.0.0.1:9090:9090"
+

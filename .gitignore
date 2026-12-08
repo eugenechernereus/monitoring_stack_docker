@@ -1,0 +1,21 @@
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Persistent data
+**/data/
+**/state/
+
+# Backups
+*.tar
+*.tar.gz
+*.zip
+
+# Certificates and private keys
+*.pem
+*.key
+*.crt
+
+secrets/

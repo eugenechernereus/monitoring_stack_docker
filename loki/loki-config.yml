@@ -27,12 +27,17 @@ schema_config:
 
 limits_config:
   allow_structured_metadata: false
+  retention_period: 168h
 
 ruler:
   alertmanager_url: http://alertmanager:9093
 
 compactor:
   working_directory: /loki/compactor
+  compaction_interval: 10m
+  retention_enabled: true
+  delete_request_store: filesystem
 
 analytics:
   reporting_enabled: false
+

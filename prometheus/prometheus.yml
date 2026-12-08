@@ -1,17 +1,19 @@
 global:
   scrape_interval: 15s
+  evaluation_interval: 15s
 
 scrape_configs:
 
   - job_name: prometheus
     static_configs:
       - targets:
-          - localhost:9090
+          - prometheus:9090
 
   - job_name: node
-    static_configs:
-      - targets:
-          - node-exporter:9100
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/targets/*.yml
+        refresh_interval: 30s
 
   - job_name: cadvisor
     static_configs:
@@ -29,7 +31,6 @@ scrape_configs:
           - 1.1.1.1
 
     relabel_configs:
-
       - source_labels: [__address__]
         target_label: __param_target
 
@@ -39,8 +40,65 @@ scrape_configs:
       - target_label: __address__
         replacement: blackbox:9115
 
-alerting:
 
+  - job_name: blackbox_http
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+
+    static_configs:
+      - targets:
+          - https://example.com
+
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+
+      - source_labels: [__param_target]
+        target_label: instance
+
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  - job_name: alertmanager
+    static_configs:
+      - targets:
+          - alertmanager:9093
+
+  - job_name: loki
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - loki:3100
+
+  - job_name: tempo
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - tempo:3200
+
+  - job_name: blackbox
+    static_configs:
+      - targets:
+          - blackbox:9115
+
+  - job_name: otel
+    static_configs:
+      - targets:
+          - otel:8888
+
+  - job_name: fluent-bit
+    metrics_path: /api/v1/metrics/prometheus
+    static_configs:
+      - targets:
+          - fluent-bit:2020
+
+  - job_name: docker-engine
+    static_configs:
+      - targets:
+          - host.docker.internal:9323
+
+alerting:
   alertmanagers:
     - static_configs:
         - targets:
