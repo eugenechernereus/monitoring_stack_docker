@@ -76,7 +76,7 @@
       "description": "Средняя загрузка всех CPU ядер.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds_prometheus}"
+        "uid": "prometheus"
       },
       "gridPos": {
         "x": 0,
@@ -148,7 +148,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\",instance=\"$node\",job=\"$job\"}[$__rate_interval])))",
@@ -165,7 +165,7 @@
       "description": "Использование RAM с учётом MemAvailable.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds_prometheus}"
+        "uid": "prometheus"
       },
       "gridPos": {
         "x": 4,
@@ -237,7 +237,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "(1 - node_memory_MemAvailable_bytes{instance=\"$node\",job=\"$job\"} / node_memory_MemTotal_bytes{instance=\"$node\",job=\"$job\"}) * 100",
@@ -254,7 +254,7 @@
       "description": "Занятость корневой файловой системы.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds_prometheus}"
+        "uid": "prometheus"
       },
       "gridPos": {
         "x": 8,
@@ -326,7 +326,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "100 * (1 - node_filesystem_avail_bytes{mountpoint=\"/\",fstype!~\"rootfs|tmpfs\",instance=\"$node\",job=\"$job\"} / node_filesystem_size_bytes{mountpoint=\"/\",fstype!~\"rootfs|tmpfs\",instance=\"$node\",job=\"$job\"})",
@@ -343,7 +343,7 @@
       "description": "Load average за 1 минуту.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds_prometheus}"
+        "uid": "prometheus"
       },
       "gridPos": {
         "x": 12,
@@ -400,7 +400,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "node_load1{instance=\"$node\",job=\"$job\"}",
@@ -417,7 +417,7 @@
       "description": "Время с последней загрузки.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds_prometheus}"
+        "uid": "prometheus"
       },
       "gridPos": {
         "x": 15,
@@ -474,7 +474,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "time() - node_boot_time_seconds{instance=\"$node\",job=\"$job\"}",
@@ -491,7 +491,7 @@
       "description": "Процент занятого swap; при отсутствии swap будет 0%.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds_prometheus}"
+        "uid": "prometheus"
       },
       "gridPos": {
         "x": 18,
@@ -563,7 +563,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "100 * (node_memory_SwapTotal_bytes{instance=\"$node\",job=\"$job\"} - node_memory_SwapFree_bytes{instance=\"$node\",job=\"$job\"}) / clamp_min(node_memory_SwapTotal_bytes{instance=\"$node\",job=\"$job\"},1)",
@@ -580,7 +580,7 @@
       "description": "Загрузка CPU по режимам, без idle.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds_prometheus}"
+        "uid": "prometheus"
       },
       "gridPos": {
         "x": 0,
@@ -641,7 +641,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "100 * avg by (mode) (rate(node_cpu_seconds_total{instance=\"$node\",job=\"$job\",mode!=\"idle\"}[$__rate_interval]))",
@@ -658,7 +658,7 @@
       "description": "RAM: занято и доступно (MemAvailable).",
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds_prometheus}"
+        "uid": "prometheus"
       },
       "gridPos": {
         "x": 12,
@@ -718,7 +718,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "node_memory_MemTotal_bytes{instance=\"$node\",job=\"$job\"} - node_memory_MemAvailable_bytes{instance=\"$node\",job=\"$job\"}",
@@ -729,7 +729,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "node_memory_MemAvailable_bytes{instance=\"$node\",job=\"$job\"}",
@@ -746,7 +746,7 @@
       "description": "Входящий и исходящий трафик; TX отображается ниже нуля для наглядности.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds_prometheus}"
+        "uid": "prometheus"
       },
       "gridPos": {
         "x": 0,
@@ -805,7 +805,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "rate(node_network_receive_bytes_total{instance=\"$node\",job=\"$job\",device!=\"lo\"}[$__rate_interval]) * 8",
@@ -816,7 +816,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "- rate(node_network_transmit_bytes_total{instance=\"$node\",job=\"$job\",device!=\"lo\"}[$__rate_interval]) * 8",
@@ -833,7 +833,7 @@
       "description": "Скорость чтения и записи на блочных устройствах.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds_prometheus}"
+        "uid": "prometheus"
       },
       "gridPos": {
         "x": 12,
@@ -892,7 +892,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "rate(node_disk_read_bytes_total{instance=\"$node\",job=\"$job\",device!~\"loop.*|ram.*\"}[$__rate_interval])",
@@ -903,7 +903,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "rate(node_disk_written_bytes_total{instance=\"$node\",job=\"$job\",device!~\"loop.*|ram.*\"}[$__rate_interval])",
@@ -920,7 +920,7 @@
       "description": "Занятость файловых систем; исключены временные и виртуальные FS.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds_prometheus}"
+        "uid": "prometheus"
       },
       "gridPos": {
         "x": 0,
@@ -981,7 +981,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "100 * (1 - node_filesystem_avail_bytes{instance=\"$node\",job=\"$job\",fstype!~\"rootfs|tmpfs|overlay|squashfs\"} / node_filesystem_size_bytes{instance=\"$node\",job=\"$job\",fstype!~\"rootfs|tmpfs|overlay|squashfs\"})",
@@ -998,7 +998,7 @@
       "description": "Количество операций чтения/записи в секунду.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds_prometheus}"
+        "uid": "prometheus"
       },
       "gridPos": {
         "x": 12,
@@ -1057,7 +1057,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "rate(node_disk_reads_completed_total{instance=\"$node\",job=\"$job\",device!~\"loop.*|ram.*\"}[$__rate_interval])",
@@ -1068,7 +1068,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds_prometheus}"
+            "uid": "prometheus"
           },
           "editorMode": "code",
           "expr": "rate(node_disk_writes_completed_total{instance=\"$node\",job=\"$job\",device!~\"loop.*|ram.*\"}[$__rate_interval])",

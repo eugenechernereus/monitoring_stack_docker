@@ -154,7 +154,7 @@ For domain deployment:
 ### 1. Clone the repository
 ```bash
 git clone https://github.com/eugenechernereus/monitoring_stack_docker
-cd monitoring-stack
+cd monitoring_stack_docker
 ```
 
 ### 2. Configure environment variables
@@ -214,14 +214,20 @@ Set the appropriate Telegram chat_id in:
 alertmanager/alertmanager.yml
 ```
 
-Protect the token:
-
-```bash
-chmod 700 secrets
-chmod 644 secrets/tg_token
-```
-
 Never commit credentials or secrets to Git.
+
+### Access rights
+
+```
+sudo chown -R 10001:10001 tempo/data
+sudo chown -R 65534:65534 prometheus/data
+sudo chown -R 472:472 grafana/data
+sudo chown -R 10001:10001 loki/data
+sudo chown -R 65534:65534 alertmanager/data
+sudo chown 65534:65534 secrets/tg_token
+sudo chmod 700 secrets
+sudo chmod 600 secrets/tg_token
+```
 
 ***
 ## Deployment Modes
@@ -382,6 +388,17 @@ The Collector processes incoming traces and exports them to Tempo.
 
 The OTLP endpoints should remain restricted to trusted application networks.
 
+If you plan to send telemetry data from applications running directly on Ubuntu Server, add in docker-compose.yml:
+
+```
+  otel:
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+```
+
+For remote applications, a separate configuration of availability and firewall settings will be required.
+
 ### Blackbox Monitoring
 
 Blackbox Exporter supports:
@@ -431,12 +448,6 @@ docker compose restart
 ```
 
 Stop the stack:
-
-```bash
-docker compose down
-```
-
-Stop the stack without removing persistent data:
 
 ```bash
 docker compose down
